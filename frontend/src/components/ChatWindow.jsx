@@ -8,6 +8,7 @@ export const ChatWindow = () => {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [status, setStatus] = useState("idle");
+  const [error, setError] = useState("");
 
   const canSend = input.trim().length > 0 && status !== "loading";
 
@@ -19,8 +20,10 @@ export const ChatWindow = () => {
       try {
         const data = await fetchMessages(token, sessionId);
         setMessages(data.messages || []);
+        setError("");
       } catch (error) {
         console.error(error);
+        setError(error?.message || "Unable to sync messages. Please try again.");
       }
     }, 2500);
     return () => clearInterval(timer);
@@ -31,6 +34,7 @@ export const ChatWindow = () => {
     const message = input.trim();
     setInput("");
     setStatus("loading");
+    setError("");
     try {
       const response = await sendChatMessage(token, { sessionId, message });
       setSessionId(response.sessionId);
@@ -41,6 +45,7 @@ export const ChatWindow = () => {
       ]);
     } catch (error) {
       console.error(error);
+      setError(error?.message || "Chat service is unavailable. Please try again.");
     } finally {
       setStatus("idle");
     }
@@ -55,6 +60,7 @@ export const ChatWindow = () => {
         </div>
         <button onClick={logout}>Logout</button>
       </div>
+      {error ? <div className="error-banner">{error}</div> : null}
       <div className="messages">
         {sortedMessages.length === 0 ? (
           <div className="muted">

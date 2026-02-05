@@ -120,3 +120,12 @@ body {
   color: #64748b;
   font-size: 12px;
 }
+
+.error-banner {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
