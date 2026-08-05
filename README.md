@@ -43,6 +43,7 @@ npm install
 npm run dev
 ```
 
+
 ## API Summary
 
 - `POST /api/auth/signup` → create user + JWT
