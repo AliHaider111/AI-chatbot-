@@ -21,6 +21,7 @@ plus a PostgreSQL schema for persistence.
 ## Quick Start (Local)
 
 ### Backend
+
 ```
 cd backend
 npm install
