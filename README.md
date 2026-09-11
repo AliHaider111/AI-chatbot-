@@ -26,6 +26,7 @@ plus a PostgreSQL schema for persistence.
 cd backend
 npm install
 npm run dev
+
 ```
 
 ### AI Service
